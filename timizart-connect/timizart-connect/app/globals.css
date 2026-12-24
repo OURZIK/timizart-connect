@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+@theme {
+  --color-foret: #174c3c; --color-foret-2: #2a6e58; --color-nuit: #0f362a; --color-pale: #eef3f0; --color-ligne: #d5dfda;
+  --color-encre: #1b2b26; --color-gris: #55655f; --color-or: #f2b84b; --color-brique: #a8482f;
+  --font-sans: 'Alegreya Sans', Calibri, sans-serif; --font-titre: 'Alegreya', Cambria, serif;
+}
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-foret text-encre font-sans text-[17px] leading-normal; }
+  h1, h2 { @apply font-titre font-extrabold leading-tight text-balance; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-or); outline-offset: 2px; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-foret px-4 py-2 font-extrabold text-white disabled:opacity-60; }
+  .btn-2 { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-pale px-4 py-2 font-extrabold text-foret disabled:opacity-60; }
+  .champ { @apply min-h-12 w-full rounded-xl border-[1.5px] border-[#8aa196] bg-white px-3 py-2 text-[17px]; }
+  .carte { @apply rounded-2xl border border-ligne p-3; }
+  .etiquette { @apply mt-5 mb-2 block text-lg font-extrabold; }
+}
